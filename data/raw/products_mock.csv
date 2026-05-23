@@ -1,0 +1,11 @@
+product_id,name,brand,country,category,nutri_score,price_eur
+1,Galletas Maria,Fontaneda,ES,snacks,c,1.20
+2,Nutella,Ferrero,IT,spreads,e,4.50
+3,Aceite de Oliva Virgen Extra,Carbonell,ES,oils,a,8.90
+4,Coca Cola Original,Coca Cola,US,beverages,e,1.50
+5,Yogur Natural,Danone,FR,dairy,b,0.85
+6,Pan Bimbo,Bimbo,MX,bakery,d,2.30
+7,Atun en Aceite,Calvo,ES,canned,b,1.95
+8,Chocolate con Leche,Milka,DE,sweets,d,2.10
+9,Pasta Integral,Gallo,ES,pasta,a,1.40
+10,Cerveza Mahou,Mahou,ES,beverages,c,0.90

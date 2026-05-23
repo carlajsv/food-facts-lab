@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data loaded into DuckDB from CSV files"
+    schema: main
+    tables:
+      - name: products
+        description: "Mock food products data"
+        columns:
+          - name: product_id
+            description: "Unique product identifier"
+          - name: name
+            description: "Product name"
+          - name: brand
+            description: "Brand"
+          - name: country
+            description: "Country code (ISO 2-letter)"
+          - name: category
+            description: "Product category"
+          - name: nutri_score
+            description: "Nutritional score (a–e)"
+          - name: price_eur
+            description: "Price in EUR"
