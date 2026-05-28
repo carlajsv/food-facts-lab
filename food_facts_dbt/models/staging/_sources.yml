@@ -22,3 +22,64 @@ sources:
             description: "Nutritional score (a–e)"
           - name: price_eur
             description: "Price in EUR"
+
+models:
+  - name: stg_openfoodfacts
+    description: "Cleaned staging model for Open Food Facts products ingested from the API."
+    columns:
+      - name: barcode
+        description: "Product barcode from Open Food Facts."
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Product name."
+
+      - name: brands
+        description: "Product brand or brands."
+
+      - name: countries
+        description: "Countries where the product is sold."
+
+      - name: categories
+        description: "Product categories from Open Food Facts."
+
+      - name: nutrition_grade
+        description: "Nutri-Score grade when available."
+        tests:
+          - accepted_values:
+              values: ['a', 'b', 'c', 'd', 'e']
+
+      - name: quantity
+        description: "Product package quantity."
+
+      - name: image_url
+        description: "Main product image URL."
+
+      - name: status
+        description: "Open Food Facts response status."
+
+      - name: status_verbose
+        description: "Human-readable Open Food Facts status."
+
+  - name: mart_products_by_nutrition_grade
+    description: "Aggregated product counts by Nutri-Score grade."
+    columns:
+      - name: nutrition_grade
+        description: "Nutri-Score grade from a to e."
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values: ['a', 'b', 'c', 'd', 'e']
+
+      - name: product_count
+        description: "Number of products with this Nutri-Score grade."
+        tests:
+          - not_null
+
+      - name: brand_count
+        description: "Number of distinct brand values with this Nutri-Score grade."
+        tests:
+          - not_null
